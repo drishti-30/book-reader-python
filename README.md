@@ -1,13 +1,13 @@
 # Book Reader — Python Text-to-Speech
 
-A small Python application that reads a text file aloud using the `pyttsx3` text-to-speech library.
+A small Python command-line application that reads a UTF-8 text file aloud using the `pyttsx3` text-to-speech library.
 
 ## Features
 
 - Reads UTF-8 text files.
-- Converts text into speech with `pyttsx3`.
-- Configures speech rate and volume.
-- Uses the local speech engine; no cloud service is required.
+- Converts text into speech using the local `pyttsx3` engine.
+- Supports configurable speech rate and volume.
+- Reports missing, unreadable, and empty input files.
 
 ## Requirements
 
@@ -22,13 +22,22 @@ python -m pip install pyttsx3
 
 ## Run
 
-1. Clone this repository.
-2. Create a text file, for example `book.txt`.
-3. Open `file.py` and set `file_name` to the path of your text file.
-4. Run:
+From the repository root:
 
 ```bash
-python file.py
+python file.py path/to/book.txt
+```
+
+Optional speech settings:
+
+```bash
+python file.py path/to/book.txt --rate 150 --volume 0.8
+```
+
+On Windows, for example:
+
+```powershell
+python file.py "C:\Users\YourName\Documents\book.txt"
 ```
 
 ## Project structure
@@ -39,15 +48,21 @@ book-reader-python/
 └── README.md
 ```
 
+## How it works
+
+1. The command-line parser reads the supplied file path and optional speech settings.
+2. The application validates and reads the file as UTF-8.
+3. `pyttsx3` initializes the local speech engine and reads the text aloud.
+
 ## Current scope
 
-This is a learning project demonstrating file handling and text-to-speech in Python. The file path is currently configured in the script and should be changed to match your machine.
+This is a learning project demonstrating file handling, command-line arguments, input validation, and text-to-speech. Very large text files may take time to read because the current version sends the full text to the speech engine in one operation.
 
 ## Possible next improvements
 
-- Accept the text-file path as a command-line argument.
-- Add clearer handling for empty or unreadable files.
-- Allow users to select an available voice and speech rate.
+- Read long documents in smaller sections.
+- Add voice selection where supported by the operating system.
+- Add automated tests for file validation and argument handling.
 
 ## License
 
